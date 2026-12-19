@@ -185,6 +185,10 @@ header.top{background:#0E2A36;color:#F2F6F5}
 .facts dd{margin:0;font-size:16px;line-height:1.4;font-weight:500;color:#F2F6F5}
 @media (max-width:599px){.facts{grid-template-columns:1fr;gap:16px}}
 .flink{color:#F2F6F5;text-decoration:underline;text-decoration-color:#5F8290;text-underline-offset:4px}.flink:hover{text-decoration-color:#E5675C}
+.ecg-ghost{opacity:.3}
+.ecg-win{transform:translateX(-560px);animation:ecg-sweep 5.6s linear infinite}
+@keyframes ecg-sweep{0%{transform:translateX(-560px)}82%,100%{transform:translateX(1210px)}}
+@media (prefers-reduced-motion:reduce){.ecg-ghost{opacity:1}.ecg-sweep{display:none}}
 p{text-wrap:pretty}
 body{font-variant-numeric:lining-nums}
 .lang-sw{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid #3B6070;border-radius:8px;align-self:center}
@@ -247,8 +251,14 @@ html.en-pending body{opacity:0}
 </div>
 </div>
 
-<svg viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" style="display:block; width:100%; height:56px; margin-top:8px">
-<path d="M0 40 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100" fill="none" stroke="#E5675C" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<svg class="ecg" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" style="display:block; width:100%; height:56px; margin-top:8px">
+<defs>
+<linearGradient id="ecg-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="301" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#2BD48E"/><stop offset=".3" stop-color="#2BD48E"/><stop offset=".37" stop-color="#F0544F"/><stop offset=".48" stop-color="#F0544F"/><stop offset=".56" stop-color="#2BD48E"/><stop offset="1" stop-color="#2BD48E"/></linearGradient>
+<linearGradient id="ecg-tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="ecg-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80"><rect class="ecg-win" x="0" y="0" width="560" height="80" fill="url(#ecg-tail)"/></mask>
+</defs>
+<path class="ecg-ghost" d="M0 40 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100" fill="none" stroke="url(#ecg-g)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path class="ecg-sweep" mask="url(#ecg-mask)" d="M0 40 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100 h70 l8 -7 l8 7 h26 l5 5 l9 -38 l9 52 l6 -19 h34 l12 -11 l14 11 h100" fill="none" stroke="url(#ecg-g)" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
 </svg>
 </div>
 </section>
